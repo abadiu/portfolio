@@ -14,7 +14,7 @@ Read `PROMPT.md` before any change. It is the build spec. This file is the worki
 - `npm run dev` — local dev server.
 - `npm run build` — production build. Must pass.
 - `npm run preview` — serve the build.
-- `npm run verify` — build + typecheck + lint/format + content schema + link check.
+- `npm run verify` — typecheck + production build (the build validates the content schema, so invalid content fails here).
 
 ## Boundaries
 
