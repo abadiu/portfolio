@@ -1,0 +1,61 @@
+---
+interface Props {
+  status: 'live' | 'prototype' | 'personal' | 'archived';
+}
+
+const { status } = Astro.props;
+
+const labels = {
+  live: 'Live',
+  prototype: 'Prototype',
+  personal: 'Personal',
+  archived: 'Archived',
+} as const;
+---
+
+<span class={`status status--${status}`}>
+  <span class="dot" aria-hidden="true"></span>
+  {labels[status]}
+</span>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .status--live {
+    color: var(--success, #2f5d3a);
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  .status--prototype {
+    color: var(--accent);
+  }
+
+  .status--personal {
+    color: var(--ink-soft);
+  }
+
+  .status--archived {
+    color: var(--muted);
+  }
+</style>

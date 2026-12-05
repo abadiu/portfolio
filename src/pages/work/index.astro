@@ -1,80 +1,170 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
 
 const projects = (await getCollection('projects')).sort(
-  (a, b) => b.data.year - a.data.year
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999)
 );
 ---
 
-<Base title="Work — Adrian" description="All projects.">
-  <section class="container">
-    <div class="page-head">
-      <p class="kicker">Work</p>
-      <h1>All projects</h1>
+<Base
+  title="Work — Adrian Badiu"
+  description="A selection of projects in development and exploration, with status shown for each."
+>
+  <section class="container work-head">
+    <p class="mono">Work / Index</p>
+    <h1>Selected work.</h1>
+    <p class="work-lede">
+      Five projects at different stages — a product in development, a private dashboard, a market scanner, a study tool, and an experiment in local AI. The status labels are there so you know what you're looking at.
+    </p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="personal" aria-pressed="false">Personal</button>
+      <button class="filter" type="button" data-filter="product" aria-pressed="false">Product</button>
+      <button class="filter" type="button" data-filter="prototype" aria-pressed="false">Prototype</button>
     </div>
-    <ul class="project-list">
-      {projects.map((project) => (
-        <li class="card">
-          <h2>{project.data.title}</h2>
-          <p class="summary">{project.data.summary}</p>
-          <p class="meta">
-            <span>{project.data.year}</span>
-            <span aria-hidden="true">·</span>
-            <span>{project.data.status}</span>
-          </p>
-        </li>
-      ))}
-    </ul>
-    {projects.length === 0 && <p>No projects yet.</p>}
+    <noscript><style>.filters { display: none; }</style></noscript>
+  </section>
+
+  <section class="container work-list" aria-label="Project index">
+    {projects.map((project, index) => (
+      <ProjectRow project={project} index={index + 1} />
+    ))}
+  </section>
+
+  <section class="container work-foot">
+    <p class="mono">Status key</p>
+    <div class="status-key">
+      <span><span class="dot" aria-hidden="true"></span> Prototype — in development</span>
+      <span>Personal — a private or self-directed project</span>
+      <span>Product — an independent product direction</span>
+    </div>
+    <p class="work-note">Not every project is finished or public. The site reflects the current state of each one.</p>
   </section>
 </Base>
 
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const rows = document.querySelectorAll<HTMLAnchorElement>('[data-project-row]');
+
+  const applyFilter = (filter: string) => {
+    rows.forEach((row) => {
+      const type = row.dataset.type;
+      const status = row.dataset.status;
+      row.hidden = !(filter === 'all' || filter === type || filter === status);
+    });
+  };
+
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      filters.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      applyFilter(button.dataset.filter ?? 'all');
+    });
+  });
+</script>
+
 <style>
-  .page-head {
-    padding-block: var(--space-6) var(--space-5);
+  .work-head {
+    padding-block: var(--space-7) var(--space-6);
+    border-bottom: 1px solid var(--line);
   }
 
-  .kicker {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 var(--space-2);
+  .breadcrumb {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: var(--space-7);
   }
 
-  .project-list {
-    list-style: none;
-    margin: 0 0 var(--space-7);
-    padding: 0;
-    display: grid;
-    gap: var(--space-3);
+  .breadcrumb a {
+    color: var(--ink-soft);
+    text-decoration: none;
   }
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: var(--space-4);
+  .breadcrumb span:last-child {
+    color: var(--muted);
   }
 
-  .card h2 {
-    margin: 0 0 var(--space-1);
+  .work-head h1 {
+    margin-bottom: var(--space-5);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.85;
+  }
+
+  .work-lede {
+    max-width: 62ch;
+    margin-bottom: var(--space-6);
+    color: var(--ink-soft);
     font-size: var(--text-lg);
   }
 
-  .summary {
-    color: var(--ink-soft);
-    margin: 0 0 var(--space-2);
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 
-  .meta {
-    color: var(--muted);
+  .filter {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .filter:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .filter.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .work-list {
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  .work-foot {
+    padding-block: var(--space-6) var(--space-9);
+    border-top: 1px solid var(--line);
+  }
+
+  .status-key {
+    display: grid;
+    gap: var(--space-2);
+    margin-block: var(--space-3) var(--space-5);
+    color: var(--ink-soft);
     font-size: var(--text-sm);
-    margin: 0;
+  }
+
+  .status-key span {
     display: flex;
-    gap: var(--space-1);
-    align-items: center;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .status-key .dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+
+  .work-note {
+    max-width: 55ch;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
   }
 </style>

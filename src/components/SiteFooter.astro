@@ -1,0 +1,114 @@
+---
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+
+const isActive = (key: string) =>
+  key === '/' ? path === '/' : path === key || path.startsWith(`${key}/`);
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">Adrian Badiu</p>
+      <p class="footer-note">Product-minded software developer.</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul>
+        <li>
+          <a href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a>
+        </li>
+        <li>
+          <a href="/work" aria-current={isActive('/work') ? 'page' : undefined}>Work</a>
+        </li>
+        <li>
+          <a href="/about" aria-current={isActive('/about') ? 'page' : undefined}>About</a>
+        </li>
+        <li>
+          <a href="/contact" aria-current={isActive('/contact') ? 'page' : undefined}>Contact</a>
+        </li>
+        <li>
+          <a href="https://github.com/abadiu" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <p class="copyright">© {year} Adrian Badiu</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-9);
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-5) var(--space-7);
+    align-items: start;
+  }
+
+  .footer-name {
+    margin: 0 0 var(--space-1);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.75rem;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .site-footer nav a:hover {
+    color: var(--accent);
+  }
+
+  .site-footer nav a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.3em;
+  }
+
+  .copyright {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 48rem) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

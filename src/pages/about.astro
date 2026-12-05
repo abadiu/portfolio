@@ -1,0 +1,241 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="About — Adrian Badiu"
+  description="A self-taught, product-minded software developer building practical applications and exploring emerging technologies."
+>
+  <section class="container about-hero">
+    <p class="mono">About / Adrian Badiu</p>
+    <h1><span class="nowrap">Product-minded</span>, <span class="nowrap">hands-on</span>, and interested in the whole shape of a thing.</h1>
+    <p class="about-lede">
+      I'm a self-taught software developer. I'm interested in how software works, in practical solutions, and in the process of turning an idea into something useful.
+    </p>
+  </section>
+
+  <section class="about-focus-band">
+    <div class="container about-focus">
+      <p class="mono">Focus</p>
+      <ul>
+        <li>Product thinking</li>
+        <li>Independent builds</li>
+        <li>Experimentation</li>
+        <li>AI-assisted workflows</li>
+      </ul>
+      <div class="about-elsewhere">
+        <p class="mono">Elsewhere</p>
+        <a href="https://github.com/abadiu" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container about-prose-wrap">
+    <div class="prose about-prose">
+      <h2>Background</h2>
+      <p>
+        The projects I've built come from problems I actually had: a study tool, a private dashboard, a market scanner, a product idea, and an experiment in local AI. Each one taught me something different about structure, scope, and the parts of a product that don't show up in a tutorial.
+      </p>
+
+      <h2>Professional approach</h2>
+      <p>
+        I treat a project as a product, not just a build. That means starting from the problem, choosing the smallest useful version, and being deliberate about architecture and trade-offs. I keep the decisions close to the evidence so they can be revised when the situation changes.
+      </p>
+
+      <h2>AI-assisted development</h2>
+      <p>
+        I use Visual Studio Code, ChatGPT, and OpenAI Codex. They're part of my workflow. I'm actively involved in defining requirements, planning features, making architectural decisions, directing development, and reviewing implementation. AI can contribute to implementation, but it isn't a replacement for my product decisions or technical involvement. I try not to claim I wrote every line where an agent contributed.
+      </p>
+
+      <h2>Technical skills</h2>
+      <p>
+        This is a working map, not a proficiency scorecard. The groups follow how I use the technologies: practical project experience and exploration. Development tools are covered with the AI-assisted workflow above. I don't claim equal proficiency across all of them.
+      </p>
+
+      <h3>Practical project experience</h3>
+      <ul class="skill-list">
+        <li>JavaScript</li>
+        <li>TypeScript</li>
+        <li>React</li>
+        <li>Next.js</li>
+        <li>Vite</li>
+        <li>Tailwind CSS</li>
+        <li>Git and GitHub</li>
+        <li>Astro</li>
+        <li>Supabase</li>
+        <li>PostgreSQL</li>
+        <li>SQLite</li>
+        <li>Docker</li>
+        <li>Netlify</li>
+        <li>Vercel</li>
+        <li>Playwright</li>
+      </ul>
+
+      <h3>Exploring</h3>
+      <ul class="skill-list skill-list--explore">
+        <li>Ollama</li>
+        <li>Qwen and local language models</li>
+        <li>Agentic development workflows</li>
+        <li>Local AI infrastructure</li>
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about-hero {
+    padding-block: var(--space-8) var(--space-7);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .about-hero h1 {
+    max-width: 18ch;
+    margin: var(--space-4) 0 var(--space-5);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+  }
+
+  .about-lede {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+
+  .about-focus-band {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+
+  .about-focus {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    align-items: start;
+  }
+
+  .about-focus ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-focus li {
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+
+  .about-elsewhere {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .about-elsewhere a {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .about-elsewhere a:hover {
+    color: var(--accent);
+  }
+
+  .about-prose-wrap {
+    padding-block: var(--space-8) var(--space-9);
+  }
+
+  .about-prose {
+    max-width: 72ch;
+  }
+
+  .about-prose h2 {
+    margin-top: var(--space-8);
+  }
+
+  .about-prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .about-prose h3 {
+    margin-top: var(--space-6);
+  }
+
+  .skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-list li {
+    position: relative;
+    padding-left: 0.8rem;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .skill-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 0.35rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .skill-list--explore {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (max-width: 40rem) {
+    .about-hero h1 {
+      font-size: clamp(2rem, 11vw, 3.25rem);
+      line-height: 0.95;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .about-focus ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .skill-list--explore {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 39.99rem) {
+    .about-focus ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-focus {
+      grid-template-columns: 10rem 1fr auto;
+      gap: var(--space-8);
+    }
+
+    .about-prose-wrap {
+      display: flex;
+      justify-content: center;
+    }
+  }
+</style>
