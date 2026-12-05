@@ -1,6 +1,6 @@
 # portfolio
 
-Private. An agentic-first portfolio and project showcase for Adrian.
+An agentic-first portfolio and project showcase for Adrian.
 
 **Status:** scaffold only — Phase 0 in progress.
 
@@ -15,7 +15,7 @@ A fast, static, accessible site that makes Adrian's projects legible quickly: ou
 
 ## Develop
 
-Requires Node 20+.
+Requires Node 22.23.4+.
 
 ```bash
 npm ci
@@ -28,11 +28,11 @@ npm run dev
 npm run verify
 ```
 
-## Deploy
+## Hosting (Netlify)
 
-Cloudflare Pages — the free tier supports private repositories. Build: `npm run build`, output: `dist`.
-
-GitHub Pages is not assumed: it needs a paid plan for private repos.
+Connect the repo to Netlify: build command `npm run build`, publish directory `dist/`
+(see `netlify.toml`). Free tier is enough. Local dev and preview still work with
+`npm run dev` / `npm run preview` on `http://localhost:4321`.
 
 ## Why Astro
 

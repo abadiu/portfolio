@@ -1,15 +1,21 @@
-# Deploy
+# Deploying to Netlify
 
-Target: Cloudflare Pages — the free tier supports private repositories.
+The site is static: `npm run build` emits `dist/`. Netlify builds and serves it on the
+free tier. No server runtime, and no account beyond Netlify itself.
 
 ## One-time setup
 
-1. Create a Cloudflare Pages project and connect the `abadiu/portfolio` repository.
-2. Build command: `npm run build`
-3. Build output: `dist`
-4. Node version: 24 (match CI)
+1. Push this repo to GitHub (it is public).
+2. In Netlify: add a new site → import from Git → choose the repo.
+3. Build command: `npm run build`
+4. Publish directory: `dist`
+5. Node version: 24 (also set in `netlify.toml`)
+6. Deploy.
 
-## Local check
+`netlify.toml` already declares the build command and publish directory, so steps 3–4
+should be pre-filled.
+
+## Local checks before pushing
 
 ```bash
 npm ci
@@ -17,9 +23,9 @@ npm run verify
 npm run preview
 ```
 
-## Status
+## Notes
 
-Not yet deployed. This needs a Cloudflare account/API connection — the only missing
-piece for the Phase 0 "preview URL live" exit criterion. Do not fake a live URL.
-
-GitHub Pages is not an option: it requires a paid plan for private repositories.
+- Push to `main` to redeploy.
+- The repository is public, so everything in it is public. Keep client/NDA work and
+  personal data out of `src/content` until you have decided to publish it.
+- Netlify can also build private repositories; public is a choice here, not a requirement.
