@@ -1,5 +1,5 @@
 ---
-title: "CFD Trading Scanner"
+title: "Warpdrive"
 summary: "A personal scanner for Trading 212 CFD instruments, built for monitoring and conditional alerts."
 status: prototype
 type: personal

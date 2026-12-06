@@ -93,7 +93,7 @@ the intended-requirements list, the historical stack labelled "Historical", and 
 Do not publish: academic progress, exam results, personal study data, or the intended requirements
 presented as implemented.
 
-## Project 4 — CFD Trading Scanner
+## Project 4 — Warpdrive
 
 | Fact | Status | Note |
 |---|---|---|

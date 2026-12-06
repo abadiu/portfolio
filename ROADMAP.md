@@ -15,7 +15,7 @@ Current status: **live and maintained**. Last production deploy: 2026-12-06 (com
 ## Shipped
 
 - Astro 7 + TypeScript static site; no client-side framework; minimal JS.
-- Five project case studies: Ottimo, Personal Dashboard, CFD Trading Scanner, AAT-L3, Local AI Environment.
+- Five project case studies: Ottimo, Personal Dashboard, Warpdrive, AAT-L3, Local AI Environment.
 - Content model with an optional `intended` array; `features` reserved for verified build features; evidence notes via `publicationNotes`; ADR 0004.
 - Case-study expansion with labelled confirmed/historical direction, intended capability lists, and explicit non-claims.
 - Sitemap, robots, per-project JSON-LD, sitemap index, OG images, responsive layout.
@@ -25,7 +25,7 @@ Current status: **live and maintained**. Last production deploy: 2026-12-06 (com
 
 1. **Verified build details.** For each project, confirm the current repo/source, actual stack, working features, dates, and any publishable screenshots/links. Add a `features` section only after verification; keep `intended` for planned/historical items. This is the highest-priority gap.
 2. **Fresh case-study screenshots.** Capture the expanded pages at 375/1440/1920 and add them to `docs/screenshots/`; the current captures predate the 2026-12-06 expansion.
-3. **Publishable links/permissions.** Decide which repos/links can be public. Personal Dashboard stays private; Ottimo repo access, AAT/CFD/Local AI links need verification. Do not publish credentials, private network details, trading balances, or academic progress.
+3. **Publishable links/permissions.** Decide which repos/links can be public. Personal Dashboard stays private; Ottimo repo access, AAT/Warpdrive/Local AI links need verification. Do not publish credentials, private network details, trading balances, or academic progress.
 4. **Content freshness.** Review each entry when the project changes; update the evidence note, status, and last-verified date. Keep `features` and `intended` separate.
 5. **Release re-check.** On major changes: `npm ci && npm run verify`, axe 0 violations, 375/1440/1920 visual check, Lighthouse budget, live URL check. Update screenshots/README/ROADMAP if status or scope changes.
 6. **Optional.** New projects, portfolio copy refreshes, or a small "now" section on About if Adrian wants it.

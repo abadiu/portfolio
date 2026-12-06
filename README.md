@@ -26,7 +26,7 @@ All five are prototypes/learning projects; none is claimed as production/live wi
 |---|---|---|
 | [Ottimo — Website Performance Optimisation Platform](https://adrian-portfolio-2026.netlify.app/work/ottimo/) | Product | Prototype |
 | [Personal Dashboard](https://adrian-portfolio-2026.netlify.app/work/personal-dashboard/) | Personal | Prototype |
-| [CFD Trading Scanner](https://adrian-portfolio-2026.netlify.app/work/cfd-trading-scanner/) | Personal | Prototype |
+| [Warpdrive](https://adrian-portfolio-2026.netlify.app/work/warpdrive/) | Personal | Prototype |
 | [AAT-L3 — Accounting Study Platform](https://adrian-portfolio-2026.netlify.app/work/aat-l3-study-app/) | Personal | Prototype |
 | [Local AI Environment](https://adrian-portfolio-2026.netlify.app/work/local-ai-environment/) | Personal | Prototype |
 
