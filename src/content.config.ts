@@ -37,6 +37,8 @@ const projects = defineCollection({
       decisions: z.array(z.string()).optional(),
       challenges: z.array(z.string()).optional(),
       features: z.array(z.string()).optional(),
+      // Intended or historical requirements; rendered separately from features.
+      intended: z.array(z.string()).optional(),
       outcome: z.string().optional(),
       metrics: z.array(metric).optional(),
       lessons: z.array(z.string()).optional(),

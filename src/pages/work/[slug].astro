@@ -27,7 +27,8 @@ const hasSections = Boolean(
     data.challenges?.length ||
     data.outcome ||
     data.lessons?.length ||
-    data.differently
+    data.differently ||
+    data.intended?.length
 );
 const typeLabel = data.type.charAt(0).toUpperCase() + data.type.slice(1);
 const site = Astro.site ?? new URL('https://adrian-portfolio-2026.netlify.app');
@@ -138,6 +139,13 @@ const projectJsonLd = {
           </section>
         )}
 
+        {data.publicationNotes && (
+          <div class="publication-note">
+            <p class="mono">Evidence note</p>
+            <p>{data.publicationNotes}</p>
+          </div>
+        )}
+
         {!hasSections && (
           <p class="status-note">
             This case study is a living document. It currently records the project's purpose and
@@ -165,6 +173,19 @@ const projectJsonLd = {
                 {data.decisions.map((decision) => <li>{decision}</li>)}
               </ul>
             )}
+          </section>
+        )}
+
+        {data.intended && data.intended.length > 0 && (
+          <section class="block">
+            <p class="mono">Intended</p>
+            <h2>Intended capabilities</h2>
+            <p class="intent-note">
+              Intended or historical requirements. This is not a claim that these features are implemented.
+            </p>
+            <ul class="feature-list">
+              {data.intended.map((item) => <li>{item}</li>)}
+            </ul>
           </section>
         )}
 
@@ -385,6 +406,31 @@ const projectJsonLd = {
     font-size: clamp(1.5rem, 2.4vw, 2.25rem);
     line-height: 1.2;
     letter-spacing: -0.015em;
+  }
+
+  .publication-note {
+    margin: var(--space-4) 0 var(--space-6);
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .publication-note .mono {
+    margin: 0 0 var(--space-2);
+  }
+
+  .publication-note p:last-child {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .intent-note {
+    margin: 0 0 var(--space-3);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
   }
 
   .status-note {
