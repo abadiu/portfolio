@@ -1,0 +1,357 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Base from "./Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+interface Props {
+  selected: CollectionEntry<"projects">[];
+  title: string;
+  description: string;
+}
+
+const { selected, title, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <section class="hero">
+    <div class="hero-inner container">
+      <div class="hero-meta">
+        <p class="mono">Portfolio <span aria-hidden="true">/</span> Adrian Badiu</p>
+        <p class="mono hero-side">Independent builds <span class="live-dot" aria-hidden="true"></span></p>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker reveal">Software developer <span aria-hidden="true">·</span> Curious by default</p>
+
+          <h1 class="hero-title reveal" style="--d: 60ms">
+            <span class="line"><span>Adrian</span></span>
+            <span class="line line--accent"><span>Badiu</span></span>
+            <span class="line line--light"><span>builds that earn the space.</span></span>
+          </h1>
+
+          <div class="hero-lower">
+            <p class="hero-role reveal" style="--d: 140ms">
+              I shape problems, prototype answers, and carry them <span class="role-link">the real way</span> — from first sketch to deployed.
+            </p>
+
+            <div class="hero-actions reveal" style="--d: 220ms">
+              <a class="btn btn--solid" href="/work">
+                See selected work <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/abadiu" target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-art reveal" style="--d: 160ms" aria-label="Diagram: product, build, and investigate are connected to one continuous line">
+          <svg class="hero-orbit" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--accent-soft)" stop-opacity="0.35" />
+              </linearGradient>
+              <radialGradient id="dotGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--bg)" />
+                <stop offset="100%" stop-color="var(--accent)" />
+              </radialGradient>
+            </defs>
+
+            <path class="orbit-base" d="M28 250 C 92 246, 128 238, 160 238 C 192 238, 228 246, 292 250" />
+
+            <path class="orbit-arc" d="M64 206 C 96 176, 140 136, 184 90" />
+            <path class="orbit-arc" d="M124 212 C 152 186, 204 184, 240 204" />
+            <path class="orbit-arc orbit-arc--dashed" d="M246 128 C 284 132, 300 166, 296 206" />
+
+            <g class="orbit-label">
+              <circle cx="192" cy="92" r="3" />
+              <text x="204" y="88">product</text>
+            </g>
+            <g class="orbit-label">
+              <circle cx="236" cy="204" r="3" />
+              <text x="248" y="212">build</text>
+            </g>
+            <g class="orbit-label">
+              <circle cx="288" cy="168" r="3" />
+              <text x="276" y="156" text-anchor="end">investigate</text>
+            </g>
+
+            <g class="orbit-headline">
+              <text x="34" y="132">one idea</text>
+              <text x="34" y="158">one line</text>
+            </g>
+
+            <circle class="orbit-dot" r="5.5" cx="0" cy="0">
+              <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#orbitTrailA" />
+              </animateMotion>
+            </circle>
+            <circle class="orbit-dot orbit-dot--lag" r="3.5" cx="0" cy="0">
+              <animateMotion dur="9s" repeatCount="indefinite" begin="-4.5s" rotate="auto">
+                <mpath href="#orbitTrailB" />
+              </animateMotion>
+            </circle>
+            <path id="orbitTrailA" class="trail" d="M64 206 C 96 176, 140 136, 184 90" />
+            <path id="orbitTrailB" class="trail trail--soft" d="M184 90 C 232 96, 268 132, 264 184 C 260 232, 216 258, 150 232" />
+</svg>
+          <figcaption class="mono">
+            A product is a trail, not a pitch — <span>3</span> of the marks I keep returning to.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-foot">
+        <div class="hero-foot-row">
+          <ul class="hero-stats">
+            <li><strong>5</strong><span>Projects shipped or in development</span></li>
+            <li><strong>00:00</strong><span>Day-one build discipline</span></li>
+            <li><strong>1</strong><span>Owner of every product decision</span></li>
+          </ul>
+          <a class="scroll-cue" href="#selected">
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+            Scroll to see the work
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="selected" aria-labelledby="selected-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="mono">01 — Selected work</p>
+          <h2 id="selected-title">Three projects worth a closer look.</h2>
+        </div>
+        <div class="section-aside">
+          <p class="section-note">Not everything here is finished. Status is shown on each project.</p>
+          <a class="arrow-link" href="/work">
+            All projects <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="featured-grid">
+        {selected.map((project, index) => <ProjectCard project={project} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="mono">02 — About</p>
+          <h2 id="about-title">I like understanding a problem before choosing the shape of the solution.</h2>
+        </div>
+        <div class="section-aside">
+          <p class="section-note">
+            Self-taught, product-led, and direct about what is finished versus what is next.
+          </p>
+          <a class="arrow-link" href="/about">
+            More about me <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>
+            I'm a self-taught software developer. I build practical applications, explore how things work, and carry ideas through the parts that make a product useful. I work with AI-assisted tools as part of that process, but the product decisions stay mine.
+          </p>
+          <p>
+            I care about the unglamorous middle: clear inputs, honest states, and edges that behave. If it can't be explained in one sentence, it isn't ready to ship.
+          </p>
+        </div>
+
+        <ol class="about-trail reveal">
+          <li>
+            <span class="trail-node mono">01</span>
+            <div>
+              <p class="trail-title">Frame</p>
+              <p class="trail-text">Who is it for, and what does success look like in one sentence?</p>
+            </div>
+          </li>
+          <li>
+            <span class="trail-node mono">02</span>
+            <div>
+              <p class="trail-title">Prototype</p>
+              <p class="trail-text">Find the smallest version that proves the idea is real.</p>
+            </div>
+          </li>
+          <li>
+            <span class="trail-node mono">03</span>
+            <div>
+              <p class="trail-title">Build</p>
+              <p class="trail-text">Make it dependable: states, edges, and details that hold up.</p>
+            </div>
+          </li>
+          <li>
+            <span class="trail-node mono">04</span>
+            <div>
+              <p class="trail-title">Ship &amp; refine</p>
+              <p class="trail-text">Put it in front of someone, then fix what the first answer misses.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tooling-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="mono">03 — Tooling</p>
+          <h2 id="tooling-title">A working map, not a scorecard.</h2>
+        </div>
+        <div class="section-aside">
+          <p class="section-note">Tools appear in different contexts; this is not a proficiency ranking.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid reveal">
+        <figure class="tool-card">
+          <svg viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+            <path class="rail-line" d="M12 96 C 70 96, 70 40, 150 40 C 230 40, 230 96, 308 96" />
+            <g class="rail-node"><circle cx="150" cy="40" r="6" /><text x="150" y="26">build</text></g>
+            <g class="rail-node"><circle cx="70" cy="96" r="5" /><text x="30" y="120">collect</text></g>
+            <g class="rail-node"><circle cx="308" cy="96" r="5" /><text x="268" y="120">share</text></g>
+          </svg>
+          <figcaption>A small set, in the order it's used.</figcaption>
+        </figure>
+        <figure class="tool-card">
+          <svg viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+            <path class="rail-line" d="M12 28 H 308" />
+            <path class="rail-line rail-line--alt" d="M12 76 H 308" />
+            <g class="rail-node"><circle cx="40" cy="28" r="4" /><text x="52" y="32">type</text></g>
+            <g class="rail-node"><circle cx="120" cy="28" r="4" /><text x="132" y="32">template</text></g>
+            <g class="rail-node"><circle cx="220" cy="76" r="4" /><text x="232" y="80">data</text></g>
+            <g class="rail-node"><circle cx="300" cy="76" r="4" /><text x="276" y="104">host</text></g>
+          </svg>
+          <figcaption>Compositions change with the problem.</figcaption>
+        </figure>
+      </div>
+
+      <div class="tooling-grid">
+        <div>
+          <h3>Building</h3>
+          <ul class="tool-list">
+            <li>TypeScript</li>
+            <li>Astro</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Vite</li>
+            <li>Tailwind CSS</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; hosting</h3>
+          <ul class="tool-list">
+            <li>Supabase</li>
+            <li>PostgreSQL</li>
+            <li>SQLite</li>
+            <li>Docker</li>
+            <li>Netlify</li>
+            <li>Vercel</li>
+            <li>Playwright</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Daily tools</h3>
+          <ul class="tool-list">
+            <li>Visual Studio Code</li>
+            <li>ChatGPT</li>
+            <li>OpenAI Codex</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Exploring</h3>
+          <ul class="tool-list">
+            <li>Ollama</li>
+            <li>Qwen and local models</li>
+            <li>Agentic workflows</li>
+            <li>Local AI infrastructure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-band">
+    <div class="container contact-cta">
+      <div class="contact-art" aria-hidden="true">
+        <svg viewBox="0 0 480 220" focusable="false">
+          <defs>
+            <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--accent)" />
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.1" />
+            </radialGradient>
+          </defs>
+          <circle class="sun-core" cx="140" cy="110" r="46" />
+          <g class="sun-rays">
+            <line x1="140" y1="34" x2="140" y2="18" />
+            <line x1="140" y1="186" x2="140" y2="202" />
+            <line x1="44" y1="110" x2="28" y2="110" />
+            <line x1="232" y1="110" x2="252" y2="110" />
+            <line x1="72" y1="72" x2="58" y2="58" />
+            <line x1="208" y1="162" x2="222" y2="176" />
+            <line x1="208" y1="72" x2="222" y2="58" />
+            <line x1="72" y1="162" x2="58" y2="176" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="contact-copy">
+        <p class="mono contact-kicker">04 — Contact</p>
+        <h2>Have something you're building?</h2>
+        <p class="contact-lede">
+          The fastest route right now is GitHub. Send a note and tell me what you're working on.
+        </p>
+      </div>
+
+      <div class="contact-cta-side">
+        <a class="button" href="https://github.com/abadiu" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a class="arrow-link arrow-link--light" href="/contact">
+          Other ways to reach me <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @import "../styles/landing.css";
+</style>
+
+<script>
+  // Start the reveal animation only once the script is confirmed running,
+  // so the page is never left invisible if the script is blocked or unsupported.
+  document.documentElement.classList.add('js-reveal');
+  document.documentElement.classList.add('js');
+
+  document.documentElement.style.setProperty('--js-ready', '1');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nodes = document.querySelectorAll('.reveal');
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    nodes.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            reveal.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+    );
+    nodes.forEach((el) => reveal.observe(el));
+  }
+</script>
