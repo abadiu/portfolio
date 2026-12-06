@@ -3,9 +3,12 @@
 Internal only. Do not publish this document. The public site ships only verified frontmatter;
 missing facts are omitted, never filled with guesses.
 
-Status: the scaffold content is deliberately sparse. Each project currently carries a title,
-a one-line concept, a status, a type, and an order. Implementation details, dates, stacks,
-metrics, links, and outcomes are intentionally absent until verified.
+Status: the entries carry a title, a one-line concept, a status, a type, and an order, plus an
+overview and labeled narrative (problem/context/users/approach/outcome) built from confirmed
+direction or historical requirements. Where a project has a requirements list, it is exposed
+through the optional `intended` field and labelled "Intended capabilities"; it is not presented
+as a build log. Dates, stacks, metrics, links, and verified build details remain absent until
+confirmed.
 
 ## Global rules
 
@@ -14,6 +17,7 @@ metrics, links, and outcomes are intentionally absent until verified.
 - No "production-ready" claims without verification.
 - No direct AI model/API integration claims. AI-assisted development is a workflow, not an integration.
 - Distinguish implemented / planned / historical / unverified.
+- Use `intended` for intended/historical requirements and render it separately from `features`; `features` is reserved for verified build features only.
 - Personal Dashboard is private. Do not link it publicly or expose credentials, private network
   details, or personal data.
 - Never publish `[NEEDS INPUT]`. This document is where missing facts live.
@@ -23,7 +27,21 @@ metrics, links, and outcomes are intentionally absent until verified.
 - Project title, type, prototype status, one-line concept, and display order.
 - The `overview` fields in the content files, which describe intent and scope rather than
   delivered outcomes.
-- No problem/approach/outcome/lesson narrative until those facts are verified.
+- Labeled narrative (`problem`, `context`, `users`, `approach`, `outcome`) and `intended`
+  capability lists, provided they are explicitly framed as confirmed direction, historical
+  requirements, or intended scope. Each entry's `publicationNotes` must state the evidence
+  basis and what is not claimed.
+- `features` remains reserved for verified build features only. Do not use it for planned,
+  historical, or intended items.
+
+## Content model changes
+
+- `src/content.config.ts` now has an optional `intended` array for intended/historical
+  requirements.
+- `src/pages/work/[slug].astro` renders an "Intended capabilities" section separately from
+  "Build and features", with an explicit note that the list is not a claim of implementation.
+- `publicationNotes` is rendered as an evidence note on project pages.
+- The change is documented in `docs/adr/0004-intended-vs-built-content.md`.
 
 ## Project 1 — Personal Dashboard
 
@@ -35,7 +53,9 @@ metrics, links, and outcomes are intentionally absent until verified.
 | Personal contribution: requirements, prioritisation, product direction, architecture/technical decisions, development planning, reviewing/directing Codex | User-provided | Verify specifics before publishing |
 | Current status, actual stack, working modules, repo access, dates, screenshots | Unknown | Required before deeper case-study copy |
 
-Safe now: title, type personal, status prototype, overview.
+Safe now: title, type personal, status prototype, overview, labeled problem/context/users/approach/outcome,
+the intended-capabilities list, the historical architecture labelled "Historical", and the
+personal contribution summary.
 Do not publish: credentials, Tailscale/private network details, personal data, or historical
 architecture presented as current.
 
@@ -54,7 +74,8 @@ architecture presented as current.
 | Repository URL/access (`ottimosite/ottimo` mentioned), current stack, build status, production status, users, metrics, screenshots | Unknown | Verify before publishing |
 | Production crawling, comprehensive auditing, real users, measurable performance improvements | Do not claim | Requires verification |
 
-Safe now: title, type product, status prototype, overview.
+Safe now: title, type product, status prototype, overview, the role summary, labeled problem/context/users/approach/outcome,
+the intended-capabilities list, decisions including the historical stack note, and the evidence note.
 Do not publish: production-level claims, real users, measured improvements, or the repository URL
 until access and current implementation are verified.
 
@@ -67,8 +88,10 @@ until access and current implementation are verified.
 | Historical stack: Next.js, React, TypeScript, Tailwind | Historical | Verify |
 | Current implementation, working features, repository URL, screenshots, dates | Unknown | Required before deeper case-study copy |
 
-Safe now: title, type personal, status prototype, overview.
-Do not publish: academic progress, exam results, or personal study data.
+Safe now: title, type personal, status prototype, overview, labeled problem/context/users/approach/outcome,
+the intended-requirements list, the historical stack labelled "Historical", and the evidence note.
+Do not publish: academic progress, exam results, personal study data, or the intended requirements
+presented as implemented.
 
 ## Project 4 — CFD Trading Scanner
 
@@ -81,8 +104,8 @@ Do not publish: academic progress, exam results, or personal study data.
 | Balances, account details, credentials, sensitive trading information | Do not publish | Never |
 | Current implementation, repository URL, notifications/PWA status, screenshots, AI involvement | Unknown | Required before deeper case-study copy |
 
-Safe now: title, type personal, status prototype, overview (which explicitly says monitoring only,
-no execution).
+Safe now: title, type personal, status prototype, overview, labeled problem/context/users/approach/outcome,
+the intended-requirements/platform list, and the evidence note.
 Do not publish: trading balances, account details, credentials, or any implication of automated execution.
 
 ## Project 5 — Local AI Environment
@@ -94,7 +117,8 @@ Do not publish: trading balances, account details, credentials, or any implicati
 | Successful model deployment, service, integration, benchmarks, quantisation, API serving, performance results | Do not claim | No confirmed evidence |
 | What has actually been tried, what works, current hardware, repository | Unknown | Required before publication |
 
-Safe now: title, type personal, status prototype, overview framed as exploration.
+Safe now: title, type personal, status prototype, overview, labeled problem/context/users/approach/outcome,
+the known exploration labelled as such, and the evidence note.
 Do not publish: successful hosting, inference benchmarks, quantisation, API serving, or performance results.
 
 ## Next intake checklist
