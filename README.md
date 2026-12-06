@@ -75,6 +75,7 @@ netlify deploy --dir=dist --prod --no-build
 - Axe: 0 violations on the five expanded case studies at 1440 (last run).
 - Live checks: 1440/375; no horizontal overflow; evidence notes and intended sections present where applicable.
 - Screenshots: `docs/screenshots/` for visual QA. The captures predate the 2026-12-06 case-study expansion; the visual layout is unchanged. Capture fresh case-study shots when verified build details are added.
+- Ottimo evidence: four screenshots from the live Netlify site in `public/images/ottimo/` (desktop hero, product evidence card, report/principles sections, mobile hero), captured 2026-12-06 and labelled as deterministic-fixture or marketing captures. See [ADR 0005](docs/adr/0005-project-screenshots.md).
 - Performance budgets: see `PROMPT.md` (Lighthouse >=95 on the four mobile categories; LCP/CLS/INP limits). Lighthouse is part of the release gate.
 
 ## Why Astro
