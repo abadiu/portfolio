@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Contact — Adrian Badiu"
+  description="The fastest way to reach Adrian Badiu is through GitHub."
+>
+  <section class="container contact-hero">
+    <p class="mono">Contact</p>
+    <h1>Let's talk about something you're building.</h1>
+    <p class="contact-lede">
+      The fastest route right now is GitHub. Send a note and tell me what you're working on.
+    </p>
+    <a class="button" href="https://github.com/abadiu" target="_blank" rel="noopener noreferrer">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <section class="container contact-links" aria-labelledby="confirmed-links">
+    <div class="contact-link">
+      <div>
+        <p class="mono">Confirmed link</p>
+        <h2 id="confirmed-links">GitHub</h2>
+      </div>
+      <div class="contact-link-side">
+        <p>
+          I use it for code, experiments, and project material. It's the most direct place to start a conversation; use an issue or message and include what you're building.
+        </p>
+        <a class="arrow-link" href="https://github.com/abadiu" target="_blank" rel="noopener noreferrer">
+          github.com/abadiu <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-hero {
+    padding-block: var(--space-8) var(--space-6);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-hero h1 {
+    max-width: 22ch;
+    margin: var(--space-4) 0 var(--space-5);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.1;
+  }
+
+  .contact-lede {
+    max-width: 55ch;
+    margin-bottom: var(--space-6);
+    color: var(--ink-soft);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .button:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .contact-links {
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .contact-link {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .contact-link h2 {
+    margin: var(--space-2) 0 0;
+  }
+
+  .contact-link-side {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .contact-link-side p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 48rem) {
+    .contact-link {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: var(--space-8);
+      padding: var(--space-6);
+    }
+  }
+</style>

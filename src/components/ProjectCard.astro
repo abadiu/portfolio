@@ -1,0 +1,207 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const data = project.data;
+const initial = data.title.charAt(0).toUpperCase();
+const variant = (index % 5) + 1;
+---
+
+<a class="project-card" href={`/work/${project.id}`}>
+  <div class={`cover cover--${variant}`} aria-hidden="true">
+    <span class="cover-index mono">0{index}</span>
+    <span class="cover-mark">{initial}</span>
+    <span class="cover-label mono">{data.type}</span>
+  </div>
+
+  <div class="body">
+    <div class="topline mono">
+      <span>{data.status}</span>
+      <span aria-hidden="true">/</span>
+      <span>{data.type}</span>
+    </div>
+
+    <h3>{data.title}</h3>
+    <p class="summary">{data.summary}</p>
+
+    <div class="foot">
+      <span class="year mono">{data.year ? String(data.year) : 'In development'}</span>
+      <span class="arrow mono" aria-hidden="true">↗</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition:
+      border-color var(--dur) var(--ease),
+      background var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+
+  .project-card:hover {
+    border-color: var(--ink);
+    background: var(--surface);
+    transform: translateY(-2px);
+  }
+
+  .cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--surface-2);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--ink) 12%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 1.5rem 1.5rem;
+  }
+
+  .cover--2::before {
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--bg) 22%, transparent) 0 1px,
+      transparent 1px 0.8rem
+    );
+  }
+
+  .cover--3::before {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--accent-ink) 35%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 0.8rem 0.8rem;
+  }
+
+  .cover--4::before {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--ink) 16%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 100% 1rem;
+  }
+
+  .cover--5::before {
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        color-mix(in srgb, var(--bg) 22%, transparent) 0 1px,
+        transparent 1.5px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--bg) 12%, transparent) 0 1px,
+        transparent 1px 2rem
+      );
+  }
+
+  .cover--2,
+  .cover--5 {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .cover--3 {
+    background: color-mix(in srgb, var(--accent) 82%, var(--ink));
+    color: var(--accent-ink);
+  }
+
+  .cover-index {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    color: inherit;
+    opacity: 0.9;
+  }
+
+  .cover-label {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    color: inherit;
+    opacity: 0.9;
+  }
+
+  .cover-mark {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 10vw, 8rem);
+    line-height: 0.8;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .project-card:hover .cover-mark {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    flex: 1;
+  }
+
+  .topline {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    color: var(--ink-soft);
+  }
+
+  .topline span:nth-child(2) {
+    color: var(--line);
+  }
+
+  .summary {
+    margin: 0;
+    color: var(--ink-soft);
+    max-width: 40ch;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .arrow {
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .body {
+      padding: var(--space-6);
+    }
+  }
+</style>

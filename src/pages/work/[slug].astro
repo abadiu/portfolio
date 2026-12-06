@@ -1,0 +1,508 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import JsonLd from '../../components/JsonLd.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const data = project.data;
+const { Content } = await render(project);
+const hasBody =
+  'body' in project && typeof project.body === 'string' && project.body.trim().length > 0;
+const hasSections = Boolean(
+  data.problem ||
+    data.context ||
+    data.users ||
+    data.approach ||
+    data.decisions?.length ||
+    data.features?.length ||
+    data.challenges?.length ||
+    data.outcome ||
+    data.lessons?.length ||
+    data.differently
+);
+const typeLabel = data.type.charAt(0).toUpperCase() + data.type.slice(1);
+const site = Astro.site ?? new URL('https://adrian-portfolio-2026.netlify.app');
+const projectJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: data.title,
+  description: data.summary,
+  url: new URL(`/work/${project.id}`, site).href,
+  ...(data.stack ? { keywords: data.stack.join(', ') } : {}),
+};
+---
+
+<Base
+  title={`${data.title} — Adrian Badiu`}
+  description={data.summary}
+  type="article"
+>
+  <article class="project">
+    <header class="project-hero container">
+      <nav class="breadcrumb mono" aria-label="Breadcrumb">
+        <a href="/work">Work</a>
+        <span aria-hidden="true">/</span>
+        <span>{data.title}</span>
+      </nav>
+
+      <div class="project-heading">
+        <p class="mono">Case study / {typeLabel}</p>
+        <h1>{data.title}</h1>
+        <p class="project-summary">{data.summary}</p>
+        <div class="project-meta">
+          <StatusBadge status={data.status} />
+          {data.role && <span>{data.role}</span>}
+          {data.year && <span>{data.year}</span>}
+          {data.duration && <span>{data.duration}</span>}
+        </div>
+      </div>
+    </header>
+
+    <div class="container project-grid">
+      <div class="project-aside">
+        <dl class="meta-list">
+          <div>
+            <dt>Status</dt>
+            <dd><StatusBadge status={data.status} /></dd>
+          </div>
+          <div>
+            <dt>Type</dt>
+            <dd>{typeLabel}</dd>
+          </div>
+          {data.role && (
+            <div>
+              <dt>Role</dt>
+              <dd>{data.role}</dd>
+            </div>
+          )}
+          {data.team && (
+            <div>
+              <dt>Team</dt>
+              <dd>{data.team}</dd>
+            </div>
+          )}
+          {data.year && (
+            <div>
+              <dt>Year</dt>
+              <dd>{data.year}</dd>
+            </div>
+          )}
+          {data.duration && (
+            <div>
+              <dt>Duration</dt>
+              <dd>{data.duration}</dd>
+            </div>
+          )}
+          {data.stack && data.stack.length > 0 && (
+            <div>
+              <dt>Stack</dt>
+              <dd>
+                <ul class="stack-list">
+                  {data.stack.map((item) => <li>{item}</li>)}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+
+        {data.links.length > 0 && (
+          <div class="aside-links">
+            <p class="mono">Links</p>
+            <ul>
+              {data.links.map((link) => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <div class="project-main">
+        {data.overview && (
+          <section class="overview">
+            <p class="mono">Overview</p>
+            <p class="overview-text">{data.overview}</p>
+          </section>
+        )}
+
+        {!hasSections && (
+          <p class="status-note">
+            This case study is a living document. It currently records the project's purpose and
+            scope; more detail will be added as verified facts become available.
+          </p>
+        )}
+
+        {data.problem && (
+          <section class="block">
+            <p class="mono">Context</p>
+            <h2>Context and problem</h2>
+            <p>{data.problem}</p>
+            {data.context && <p>{data.context}</p>}
+            {data.users && <p><strong>Intended users:</strong> {data.users}</p>}
+          </section>
+        )}
+
+        {data.approach && (
+          <section class="block">
+            <p class="mono">Approach</p>
+            <h2>Approach</h2>
+            <p>{data.approach}</p>
+            {data.decisions && data.decisions.length > 0 && (
+              <ul class="decision-list">
+                {data.decisions.map((decision) => <li>{decision}</li>)}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {data.features && data.features.length > 0 && (
+          <section class="block">
+            <p class="mono">Build</p>
+            <h2>Build and features</h2>
+            <ul class="feature-list">
+              {data.features.map((feature) => <li>{feature}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {data.challenges && data.challenges.length > 0 && (
+          <section class="block">
+            <p class="mono">Challenges</p>
+            <h2>Challenges</h2>
+            <ul class="feature-list">
+              {data.challenges.map((challenge) => <li>{challenge}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {data.outcome && (
+          <section class="block">
+            <p class="mono">Outcome</p>
+            <h2>Outcome</h2>
+            <p>{data.outcome}</p>
+            {data.metrics && data.metrics.length > 0 && (
+              <dl class="metrics">
+                {data.metrics.map((metric) => (
+                  <div>
+                    <dt>{metric.label}</dt>
+                    <dd>{metric.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
+        )}
+
+        {(data.lessons && data.lessons.length > 0) || data.differently ? (
+          <section class="block">
+            <p class="mono">Learning</p>
+            <h2>Lessons</h2>
+            {data.lessons && data.lessons.length > 0 && (
+              <ul class="feature-list">
+                {data.lessons.map((lesson) => <li>{lesson}</li>)}
+              </ul>
+            )}
+            {data.differently && <p>{data.differently}</p>}
+          </section>
+        ) : null}
+
+        {hasBody && <div class="prose project-body"><Content /></div>}
+      </div>
+    </div>
+
+    <footer class="project-footer container">
+      <a class="arrow-link" href="/work">
+        <span aria-hidden="true">←</span> All projects
+      </a>
+    </footer>
+  </article>
+
+  <JsonLd data={projectJsonLd} />
+</Base>
+
+<style>
+  .project-hero {
+    padding-block: var(--space-6) var(--space-7);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: var(--space-7);
+  }
+
+  .breadcrumb a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--accent);
+  }
+
+  .breadcrumb span:last-child {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .project-heading h1 {
+    max-width: 18ch;
+    margin-bottom: var(--space-4);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+  }
+
+  .project-summary {
+    max-width: 62ch;
+    margin-bottom: var(--space-5);
+    color: var(--ink-soft);
+    font-size: var(--text-xl);
+    line-height: 1.35;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .project-meta span + span::before {
+    content: "·";
+    margin-right: var(--space-4);
+  }
+
+  .project-grid {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .project-aside {
+    align-self: start;
+    border-top: 2px solid var(--ink);
+    padding-top: var(--space-4);
+  }
+
+  .meta-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .meta-list > div {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .meta-list dt {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .meta-list dd {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stack-list li {
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .aside-links {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .aside-links ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .aside-links a {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .aside-links a:hover {
+    color: var(--accent);
+  }
+
+  .project-main {
+    min-width: 0;
+  }
+
+  .overview {
+    margin-bottom: var(--space-7);
+    padding-left: var(--space-5);
+    border-left: 3px solid var(--accent);
+  }
+
+  .overview-text {
+    max-width: 38ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .status-note {
+    margin: 0 0 var(--space-6);
+    padding: var(--space-4);
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .block {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--line);
+  }
+
+  .block:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .block h2 {
+    max-width: 22ch;
+    margin-bottom: var(--space-3);
+  }
+
+  .block p {
+    color: var(--ink-soft);
+  }
+
+  .block p strong {
+    color: var(--ink);
+  }
+
+  .decision-list,
+  .feature-list {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .decision-list li,
+  .feature-list li {
+    position: relative;
+    padding-left: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .decision-list li::before,
+  .feature-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    width: 0.4rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .metrics {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    margin: var(--space-4) 0 0;
+    padding: 0;
+  }
+
+  .metrics > div {
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--ink);
+  }
+
+  .metrics dt {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .metrics dd {
+    margin: var(--space-1) 0 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .project-body {
+    margin-top: var(--space-6);
+  }
+
+  .project-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-6) var(--space-9);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 64rem) {
+    .project-grid {
+      grid-template-columns: minmax(14rem, 0.34fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      padding-block: var(--space-8);
+    }
+
+    .project-aside {
+      position: sticky;
+      top: 6rem;
+    }
+
+    .project-main {
+      padding-top: var(--space-2);
+    }
+
+    .project-footer {
+      padding-block: var(--space-7) var(--space-9);
+    }
+  }
+</style>
