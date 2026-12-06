@@ -1,0 +1,53 @@
+# Roadmap
+
+Current status: **live and maintained**. Last production deploy: 2026-12-06 (commit `1feeedd`, Netlify deploy `6b150fff4360897170a31b50`). Phase 3 is complete; Phase 4 is in progress.
+
+## Phase status
+
+| Phase | Status | Notes |
+|---|---|---|
+| 0 Foundations | Complete | Clean clone → `npm ci && npm run verify`; Astro 7 static scaffold; design tokens; `AGENTS.md`/`PROMPT.md`. |
+| 1 Content & IA | Complete | Five real project entries; Zod-validated content model; work index; no SAMPLE entry. |
+| 2 Design & build | Complete | Home, Work, case studies, About, Contact, 404; responsive layout; evidence/intended distinction; design system. |
+| 3 Polish & ship | Complete | Sitemap/robots/JSON-LD/SEO; fonts/images; Netlify deploy; live URL verified; axe/responsive checks. |
+| 4 Iterate | In progress | Verified build details, fresh screenshots, publishable links, content freshness. |
+
+## Shipped
+
+- Astro 7 + TypeScript static site; no client-side framework; minimal JS.
+- Five project case studies: Ottimo, Personal Dashboard, CFD Trading Scanner, AAT-L3, Local AI Environment.
+- Content model with an optional `intended` array; `features` reserved for verified build features; evidence notes via `publicationNotes`; ADR 0004.
+- Case-study expansion with labelled confirmed/historical direction, intended capability lists, and explicit non-claims.
+- Sitemap, robots, per-project JSON-LD, sitemap index, OG images, responsive layout.
+- PR → verify → merge → Netlify deploy → live check loop. PRs #1 and #2 merged; this maintenance PR is docs-only.
+
+## Next (clear priorities)
+
+1. **Verified build details.** For each project, confirm the current repo/source, actual stack, working features, dates, and any publishable screenshots/links. Add a `features` section only after verification; keep `intended` for planned/historical items. This is the highest-priority gap.
+2. **Fresh case-study screenshots.** Capture the expanded pages at 375/1440/1920 and add them to `docs/screenshots/`; the current captures predate the 2026-12-06 expansion.
+3. **Publishable links/permissions.** Decide which repos/links can be public. Personal Dashboard stays private; Ottimo repo access, AAT/CFD/Local AI links need verification. Do not publish credentials, private network details, trading balances, or academic progress.
+4. **Content freshness.** Review each entry when the project changes; update the evidence note, status, and last-verified date. Keep `features` and `intended` separate.
+5. **Release re-check.** On major changes: `npm ci && npm run verify`, axe 0 violations, 375/1440/1920 visual check, Lighthouse budget, live URL check. Update screenshots/README/ROADMAP if status or scope changes.
+6. **Optional.** New projects, portfolio copy refreshes, or a small "now" section on About if Adrian wants it.
+
+## Not planned / out of scope
+
+Per the build spec: blog engine, comments, auth, e-commerce, CMS, SSR, micro-frontends, a component npm package, and a client-side framework. Any of these needs a new ADR.
+
+## Definition of done
+
+For any content/code change:
+
+- `npm ci && npm run verify` green from a clean clone.
+- Axe 0 violations; no horizontal overflow at 375/1440; keyboard/focus check.
+- No `[NEEDS INPUT]` in shipped content; no invented metrics/dates/links.
+- PR merged; live site updated and checked at the live URL.
+- ADR for architectural/dependency/irreversible decisions.
+- README/ROADMAP updated if status, scope, or next steps change.
+
+## Repo hygiene
+
+- `main` is the only active branch.
+- Merged feature branches are deleted; no stale PR heads.
+- Release loop: branch → `npm run verify` → PR → merge → Netlify deploy → live 1440/375 check.
+- No open PRs after this maintenance PR merges.
