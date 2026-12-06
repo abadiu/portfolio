@@ -1,6 +1,6 @@
 # Roadmap
 
-Current status: **live and maintained**. Last production deploy: 2026-12-06 (Netlify deploy `6b1568b6f5dfd59d8bef2733`). Phase 3 is complete; Phase 4 is in progress. Ottimo live-site screenshot evidence, first-person project copy, and Personal Dashboard verified build details were added on 2026-12-06 (four Ottimo images, public image assets, ADR 0005, first-person case-study copy, Personal Dashboard stack/features/36-test verification).
+Current status: **live and maintained**. Last production deploy: 2026-12-06 (Netlify deploy `6b1578459b7ec2bed303ec1a`). Phase 3 is complete; Phase 4 is in progress. Ottimo live-site screenshot evidence, first-person project copy, Personal Dashboard verified build details, and Warpdrive verified build details were added on 2026-12-06 (four Ottimo images, public image assets, ADR 0005, first-person case-study copy, Personal Dashboard stack/features/36-test verification, Warpdrive stack/features/62-test verification).
 
 ## Phase status
 
@@ -21,12 +21,13 @@ Current status: **live and maintained**. Last production deploy: 2026-12-06 (Net
 - Ottimo case-study screenshot gallery from the live Netlify site (4 images, captured 2026-12-06), with a `screenshots` schema field, case-study rendering, and ADR 0005.
 - First-person project copy across the five case studies and the contact meta description; brand/title/footer names remain as attribution.
 - Personal Dashboard verified build details: private repository, Node 20/Express 5/SQLite/vanilla stack, 36 tests, CI, Docker deployment; no public link or private network details.
+- Warpdrive verified build details: private repository, Next.js/FastAPI/PostgreSQL/Docker Compose stack, 40-stock US screener, simulations/validation, PWA/Web Push, 62 backend tests; monitoring/research only; no public link or private network details.
 - Sitemap, robots, per-project JSON-LD, sitemap index, OG images, responsive layout.
-- PR → verify → merge → Netlify deploy → live check loop. PRs #1 and #2 merged; PRs #4 and #5 merged (Ottimo screenshots/first-person copy; Personal Dashboard verified build). The Warpdrive case study is open as PR #6; this maintenance PR is content and docs.
+- PR → verify → merge → Netlify deploy → live check loop. PRs #1 and #2 merged; PRs #4 and #5 merged (Ottimo screenshots/first-person copy; Personal Dashboard verified build); PR #6 merged (Warpdrive verified build details and ledger/roadmap updates).
 
 ## Next (clear priorities)
 
-1. **Verified build details.** Ottimo and Personal Dashboard are done: Ottimo has a public repo/live site and Personal Dashboard a verified private build (stack, 36 tests, CI). Warpdrive is verified in the working tree (stack, 40-stock US screener, simulations/validation, PWA/Web Push, 62 backend tests, monitoring/research-only boundary) and is open as PR #6; merge/deploy it before treating it as shipped. For the remaining projects, confirm the current repo/source, actual stack, working features, dates, and publishable links/permissions. Add a `features` section only after verification; keep `intended` for planned/historical items.
+1. **Verified build details.** Ottimo, Personal Dashboard, and Warpdrive are done: Ottimo has a public repo/live site; Personal Dashboard has a verified private build (stack, 36 tests, CI); Warpdrive has a verified private build (stack, 40-stock US screener, simulations/validation, PWA/Web Push, 62 backend tests, monitoring/research-only boundary) and is deployed as production deploy 6b1578459b7ec2bed303ec1a. For the remaining projects, confirm the current repo/source, actual stack, working features, dates, and publishable links/permissions. Add a `features` section only after verification; keep `intended` for planned/historical items.
 2. **Fresh case-study screenshots.** Ottimo live-site screenshots are added. Capture fresh portfolio QA screenshots and case-study shots for the remaining projects; the existing `docs/screenshots/` captures still predate the 2026-12-06 case-study expansion.
 3. **Publishable links/permissions.** Decide which repos/links can be public. Ottimo is public; Personal Dashboard and Warpdrive stay private; AAT/Local AI links need verification. Do not publish credentials, private network details, trading balances, or academic progress.
 4. **Content freshness.** Review each entry when the project changes; update the evidence note, status, and last-verified date. Keep `features` and `intended` separate.
