@@ -146,6 +146,30 @@ const projectJsonLd = {
           </div>
         )}
 
+        {data.screenshots && data.screenshots.length > 0 && (
+          <section class="block screenshots">
+            <p class="mono">Live site</p>
+            <h2>Screenshots from the deployed site</h2>
+            <p class="intent-note">
+              Captured 2026-12-06 from the live Netlify site. Captions distinguish deterministic fixtures from live measurements.
+            </p>
+            <div class="screenshot-list">
+              {data.screenshots.map((shot, index) => (
+                <figure class:list={['screenshot', { 'screenshot--mobile': shot.layout === 'mobile' }]}>
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={shot.width}
+                    height={shot.height}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                  />
+                  {shot.caption && <figcaption>{shot.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {!hasSections && (
           <p class="status-note">
             This case study is a living document. It currently records the project's purpose and
@@ -529,6 +553,45 @@ const projectJsonLd = {
     gap: var(--space-4);
     padding-block: var(--space-6) var(--space-9);
     border-top: 1px solid var(--line);
+  }
+
+  .screenshot-list {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+  }
+
+  .screenshot {
+    margin: 0;
+    padding: 0 var(--space-3);
+  }
+
+  .screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+
+  .screenshot--mobile img {
+    width: min(100%, 360px);
+    margin-inline: auto;
+  }
+
+  .screenshot--mobile figcaption {
+    text-align: center;
+  }
+
+  .screenshot:last-child {
+    padding-bottom: var(--space-2);
+  }
+
+  .screenshot figcaption {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
   }
 
   @media (min-width: 64rem) {

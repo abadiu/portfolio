@@ -121,6 +121,28 @@ Safe now: title, type personal, status prototype, overview, labeled problem/cont
 the known exploration labelled as such, and the evidence note.
 Do not publish: successful hosting, inference benchmarks, quantisation, API serving, or performance results.
 
+## Ottimo verification update — 2026-12-06
+
+Verified from the public repository and live Netlify site:
+
+- Repository: `ottimosite/ottimo` (public, MIT). Default branch `master`.
+- Latest master commit: 2026-09-26 merge of PR #315 ("feat(audits): implement durable authenticated audit workflow"). Master CI was green for Push on master, Quality Gate, and the scheduled run on 2026-09-26.
+- Open PR #317 ("fix: align live audit scope and onboarding limits") is unmerged, updated 2026-11-21, and its Quality Gate plus Netlify deploy checks failed. It is current work, not shipped.
+- Live site: `https://ottimo-site.netlify.app/` returns HTTP 200. The page presents a deterministic Wikipedia language-portal fixture (observed 2026-09-20), not a live crawl. It explicitly labels the finding as illustrative and marks unavailable lenses as unavailable.
+- Verified stack from README/package.json/source: React 19, TypeScript, Vite, React Router 7, Supabase server-side auth/tenant data, Netlify Functions/Blobs, Playwright + axe-core, Vitest + Testing Library, pgTAP, ESLint, performance and CSS-architecture checks.
+- Screenshots captured 2026-12-06 from the live site and stored in `public/images/ottimo/`: desktop hero (1600x1111), product evidence card (1425x1050), report/principles sections (1425x1300), mobile hero (780x1688). All are deterministic-fixture or marketing captures; none is a live customer measurement.
+
+Safe to publish now:
+
+- The verified public repo, live site, stack, test/CI setup, and the deterministic-fixture limitation.
+- The screenshots, with captions that say "deterministic fixture" and "not a live crawl."
+
+Still do not claim:
+
+- Live crawling beyond the fixture, comprehensive multi-page auditing, production users, or measured performance improvements.
+- That open PR #317 is merged or deployed.
+- That the Supabase/Netlify setup is production-provisioned or that credentials/config are safe to describe in detail.
+
 ## Next intake checklist
 
 - Confirm current status of each project.
