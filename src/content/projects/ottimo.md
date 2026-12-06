@@ -37,11 +37,11 @@ screenshots:
     width: 780
     height: 1688
     layout: mobile
-overview: "An independent product aimed at analysing websites and turning findings into prioritised, actionable recommendations. The intended workflow runs from URL discovery and crawling through evidence collection, analysis, prioritisation and reporting, with a focus on traceable, evidence-backed findings. AI features were deliberately deprioritised while the core analysis engine is developed."
-problem: "Ottimo is an independent product aimed at making website performance and quality problems easier to understand and act on. The central idea is to analyse a website, identify issues, and turn them into prioritised, actionable findings rather than a raw report."
-context: "The project has two confirmed motivations: developing a commercially viable software product and developing Adrian's own technical skills. It is an independent product primarily directed by Adrian. The intended analysis lifecycle is described as URL → Discovery → Crawl → Evidence → Analysis → Findings → Prioritisation → Actions → Verification → Reporting."
-users: "The intended user is someone who needs to understand a website's performance, accessibility, and discoverability and turn the findings into concrete actions. The project is commercial in direction, but no users, customers, or adoption figures are claimed."
-approach: "The design approach is evidence-backed and traceable: findings should be tied to collected evidence, crawling should be bounded, and data collection should be separated from interpretation. Analysis providers are intended to be replaceable so the core engine does not depend on a single provider. The priority is a reliable core analysis engine before extensive AI functionality; AI features were deliberately deprioritised while the core engine is developed."
+overview: "I'm building an independent product that analyses websites and turns findings into prioritised, actionable recommendations. The intended workflow runs from URL discovery and crawling through evidence collection, analysis, prioritisation and reporting, with a focus on traceable, evidence-backed findings. I deliberately deprioritised AI features while the core analysis engine is developed."
+problem: "I wanted to make website performance and quality problems easier to understand and act on. The central idea is to analyse a website, identify issues, and turn them into prioritised, actionable findings rather than a raw report."
+context: "I have two confirmed motivations: building a commercially viable software product and developing my own technical skills. It is an independent product that I primarily direct. The intended analysis lifecycle is described as URL → Discovery → Crawl → Evidence → Analysis → Findings → Prioritisation → Actions → Verification → Reporting."
+users: "The intended user is someone who needs to understand a website's performance, accessibility, and discoverability and turn the findings into concrete actions. The project is commercial in direction, but I don't claim users, customers, or adoption figures."
+approach: "My design approach is evidence-backed and traceable: findings should be tied to collected evidence, crawling should be bounded, and data collection should be separated from interpretation. I intend analysis providers to be replaceable so the core engine doesn't depend on a single provider. The priority is a reliable core analysis engine before extensive AI functionality; I deliberately deprioritised AI features while the core engine is developed."
 intended: [
   "URL discovery and validation.",
   "Website crawling.",
@@ -59,11 +59,11 @@ intended: [
   "Reporting."
 ]
 decisions: [
-  "Evidence-backed findings: every finding should be traceable to the evidence that supports it.",
-  "Bounded crawling: analysis should respect scope and resource limits rather than crawl without bounds.",
-  "Replaceable analysis providers: the engine should support interchangeable analysis sources.",
-  "Separate collection from interpretation: data collection and analysis should have clear boundaries.",
-  "Core engine first: a reliable core analysis engine before extensive AI functionality.",
+  "Evidence-backed findings: I want every finding to be traceable to the evidence that supports it.",
+  "Bounded crawling: I want analysis to respect scope and resource limits rather than crawl without bounds.",
+  "Replaceable analysis providers: I want the engine to support interchangeable analysis sources.",
+  "Separate collection from interpretation: I want data collection and analysis to have clear boundaries.",
+  "Core engine first: I want a reliable core analysis engine before extensive AI functionality.",
   "Verified technical context: the public repository uses React, TypeScript, and Vite with React Router; Supabase provides server-side authentication and tenant data; Netlify Functions and Blobs provide the audit endpoints and durable storage. The earlier Next.js/Tailwind App Router direction is historical and is not the current stack."
 ]
 features: [
@@ -75,6 +75,6 @@ features: [
   "Vitest + Testing Library unit/component tests, Playwright + axe-core end-to-end and accessibility checks, pgTAP database contract tests, ESLint, and performance/CSS architecture checks.",
   "Security headers and server-side tenant checks on the deployed surface."
 ]
-outcome: "Status: prototype / independent product. The public repository and live site are verified; master CI was green through the 2026-09-26 merge of the durable authenticated audit workflow. The live example uses a deterministic Wikipedia language-portal fixture, not a live crawl. Open PR #317 (live audit scope and onboarding limits) is unmerged with a failing Quality Gate as of 2026-11-21. No production users, live-crawl claims, or measured performance improvements are claimed."
-publicationNotes: "This entry combines confirmed direction, the verified public repository, and captures from the live Netlify site on 2026-12-06. The product UI shown is a deterministic fixture; it is not a live customer measurement. Open PR #317 is current work, not a shipped feature. The intended capabilities list remains a requirements set; only items in `features` are claimed as built. The historical Next.js/Tailwind direction is labelled as historical."
+outcome: "Status: prototype / independent product. I verified the public repository and live site; master CI was green through the 2026-09-26 merge of the durable authenticated audit workflow. The live example uses a deterministic Wikipedia language-portal fixture, not a live crawl. Open PR #317 (live audit scope and onboarding limits) is unmerged with a failing Quality Gate as of 2026-11-21. I don't claim production users, live-crawl capabilities, or measured performance improvements."
+publicationNotes: "This entry combines my confirmed direction, the verified public repository, and captures from the live Netlify site on 2026-12-06. The product UI shown is a deterministic fixture; it is not a live customer measurement. Open PR #317 is current work, not a shipped feature. The intended capabilities list remains a requirements set; only items in `features` are claimed as built. The historical Next.js/Tailwind direction is labelled as historical."
 ---
