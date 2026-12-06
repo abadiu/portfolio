@@ -48,16 +48,27 @@ confirmed.
 | Fact | Status | Note |
 |---|---|---|
 | Private, extensible personal dashboard; control, privacy, extensibility, independence; reduce subscriptions, accounts, and fragmentation | User-provided direction | Not proof of implementation |
-| Confirmed functional direction: general AI output, personal news/briefing, weather, scheduled World Briefings page, overall briefing summary card | Confirmed direction | Verify what is actually built |
-| Historical architecture: lightweight frontend, SQLite, modular widget registry, link hub, Docker, Tailscale, briefing archive, Windows 11 ThinkPad T14, Codex | Historical | Check against current code; do not present as current without confirmation |
+| Confirmed functional direction: general AI output, personal news/briefing, weather, scheduled World Briefings page, overall briefing summary card | Confirmed direction; build covers weather, briefing summaries, and manual report intake | General AI output and automated news ingestion remain intended; build verified in private repo |
+| Verified architecture: Node 20, Express 5, better-sqlite3, dotenv, vanilla HTML/CSS/JS; registry widget system; additive SQLite migrations; Docker Compose named volume; no published host ports | Verified 2026-12-06 | Private repo commit 7346f21; CI success; no public link/private network details |
 | Personal contribution: requirements, prioritisation, product direction, architecture/technical decisions, development planning, reviewing/directing Codex | User-provided | Verify specifics before publishing |
-| Current status, actual stack, working modules, repo access, dates, screenshots | Unknown | Required before deeper case-study copy |
+| Current status, actual stack, working modules, repo access, dates, screenshots | Verified 2026-12-06 for stack/features/tests/CI; backups/restore drill and Phase 2 remain | Not publicly launched; no production-durability claim |
 
 Safe now: title, type personal, status prototype, overview, labeled problem/context/users/approach/outcome,
-the intended-capabilities list, the historical architecture labelled "Historical", and the
-personal contribution summary.
-Do not publish: credentials, Tailscale/private network details, personal data, or historical
-architecture presented as current.
+the intended-capabilities list, the verified architecture, the build feature list, and the personal
+contribution summary.
+Do not publish: credentials, Tailscale/private network details, the private hostname, personal data, or
+historical architecture presented as current.
+
+### Personal Dashboard verification update — 2026-12-06
+
+Verified from the private repository `abadiu/personal-dashboard` at commit `7346f21` (2026-12-06); CI run `47652954271` succeeded.
+
+- Stack: Node 20, Express 5.1.0, better-sqlite3 11.10.0, dotenv 16.6.1, node-ical 0.26.1; vanilla HTML/CSS/JS frontend, no client build step.
+- Deployment: Docker Compose, non-root Node 20 image, named `dashboard-data` volume, no published host ports; private Tailscale Serve route (private network details not published).
+- Build features: task manager with five views, priorities, dates, categories, estimates, and recurrence; categorized link hub with favicon fallback; Open-Meteo weather; optional read-only iCal calendar; Projects & Goals; Learning Centre; Intelligence Hub; Quick Notes; Daily Overview; widget customization; appearance settings; additive migrations with snapshots; health/readiness and security headers; backup/restore scripts.
+- Verification: 36 tests (29 dashboard + 7 backup); CI runs `npm ci`, `npm test`, `npm audit --omit=dev --audit-level=high`, and a production Docker build. Latest CI conclusion: success.
+- Next: scheduled backups and restore drill, then Phase 2.
+- Do not publish: credentials, Tailscale/private network details, the private hostname, personal data, or historical architecture presented as current.
 
 ## Project 2 — Ottimo
 
