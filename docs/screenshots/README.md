@@ -1,6 +1,10 @@
 # Screenshots
 
-Visual QA captures from the production build (`npm run build`), taken on 2026-12-05.
+Visual QA captures from the production build (`npm run build`), captured on 2026-12-05.
+The case-study content was expanded on 2026-12-06 with evidence notes and
+intended-capability sections; the visual layout is unchanged, so these captures
+remain valid for design/layout QA. Capture fresh case-study screenshots when
+verified build details are added.
 
 The homepage has captures at 375, 1440, and 1920px. The Work, case study, About,
 and Contact pages have captures at 375 and 1920px, plus 1440px where a wider
