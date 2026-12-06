@@ -1,6 +1,6 @@
 # Roadmap
 
-Current status: **live and maintained**. Last production deploy: 2026-12-06 (Netlify deploy `6b1548502a3eb6a5c79096b2`). Phase 3 is complete; Phase 4 is in progress. Ottimo live-site screenshot evidence was added on 2026-12-06 (four images, public image assets, ADR 0005).
+Current status: **live and maintained**. Last production deploy: 2026-12-06 (Netlify deploy `6b154d34b34ba9549573ce88`). Phase 3 is complete; Phase 4 is in progress. Ottimo live-site screenshot evidence and first-person project copy were added on 2026-12-06 (four images, public image assets, ADR 0005, first-person case-study copy).
 
 ## Phase status
 
@@ -19,8 +19,9 @@ Current status: **live and maintained**. Last production deploy: 2026-12-06 (Net
 - Content model with an optional `intended` array; `features` reserved for verified build features; evidence notes via `publicationNotes`; ADR 0004.
 - Case-study expansion with labelled confirmed/historical direction, intended capability lists, and explicit non-claims.
 - Ottimo case-study screenshot gallery from the live Netlify site (4 images, captured 2026-12-06), with a `screenshots` schema field, case-study rendering, and ADR 0005.
+- First-person project copy across the five case studies and the contact meta description; brand/title/footer names remain as attribution.
 - Sitemap, robots, per-project JSON-LD, sitemap index, OG images, responsive layout.
-- PR → verify → merge → Netlify deploy → live check loop. PRs #1 and #2 merged; this maintenance PR is docs-only.
+- PR → verify → merge → Netlify deploy → live check loop. PRs #1 and #2 merged; this maintenance PR is content and docs.
 
 ## Next (clear priorities)
 
