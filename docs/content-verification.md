@@ -108,16 +108,27 @@ presented as implemented.
 
 | Fact | Status | Note |
 |---|---|---|
-| Personal market-monitoring app for Trading 212 CFD instruments, short-term momentum, monitoring/alerting rather than manual observation | User-provided | Intent |
-| Requirements: instrument universe, filtering, monitoring, momentum/price analysis, technical indicators, conditional signals, entry/stop/target, risk/reward, position sizing, notifications | Historical/intended requirements | Not confirmed as built |
-| Platform direction: installable web app/PWA, iPhone-friendly, hourly monitoring ~08:00–21:00 GMT, phone notifications, no Telegram | Intended requirements | Not confirmed as built |
-| Automatic trade execution | Do not claim | Must not be represented as implemented |
-| Balances, account details, credentials, sensitive trading information | Do not publish | Never |
-| Current implementation, repository URL, notifications/PWA status, screenshots, AI involvement | Unknown | Required before deeper case-study copy |
+| Private stock-market research and opportunity-scanning platform for stored candles, signals, simulations, and strategy validation | Verified 2026-12-06 | Private repo `abadiu/warpdrive` commit `0e5f81a`; not an automated trading system |
+| Build: 40-stock US equity universe; Twelve Data and Business Quant underlying-price proxies classified `UNDERLYING_PROXY`; Next.js 16/React 19/TypeScript/Tailwind; FastAPI 0.115/SQLAlchemy/Alembic/Pydantic Settings; PostgreSQL 17; Docker Compose with API, market-data worker, and frontend | Verified 2026-12-06 | Repo metadata, docker-compose, pyproject, package.json; private repo |
+| Build features: instrument/candle storage and quality validation; market-data worker with backfill/intraday refresh and cumulative-volume conversion; indicator suite; completed-bar scanner and 40-stock US screener; PWA/Web Push; historical replay/outcome persistence; multi-stock validation; rolling-window validation; health/live and health/ready | Verified 2026-12-06 | Repo docs/source/tests; no order execution, CFD bid/ask quotes, or executable trading |
+| Backend suite | Verified 2026-12-06 | 62 tests passed locally with the repo's default SQLite setup |
+| Frontend | Project status records lint/build passing | Not re-run locally; `npm ci` hit a network/EPERM error in this session |
+| CI | No dedicated test workflow | Latest GitHub runs are Dependency Graph only |
+| Position sizing; additional provider history/quota expansion and backfill plan; validated Trading 212 CFD quote source and execution-eligibility checks | Intended/remaining | Position sizing is not implemented; the CFD quote/execution gate remains closed |
+| Automatic trade execution; executable CFD quotes; balances, account details, credentials, sensitive trading information | Do not claim / Do not publish | Monitoring/research only; private repo, no public link/private network details |
 
-Safe now: title, type personal, status prototype, overview, labeled problem/context/users/approach/outcome,
-the intended-requirements/platform list, and the evidence note.
-Do not publish: trading balances, account details, credentials, or any implication of automated execution.
+Safe now: the verified private build details above, the stack, the 62-test backend result, the monitoring/research-only boundary, the remaining planned items, and the evidence note.
+Do not publish: a private repo link, credentials, private hostnames/network details, balances, account details, trading specifics beyond the verified build, or any implication of automated execution or CFD execution.
+
+### Warpdrive verification update — 2026-12-06
+
+Verified from the private repository `abadiu/warpdrive` at commit `0e5f81a` (2026-12-06).
+
+- Stack: Next.js 16.5.0 / React 19.3.1 / TypeScript / Tailwind 4.3.3 frontend; FastAPI 0.115.14 / Uvicorn / SQLAlchemy / Alembic / Pydantic Settings / psycopg / pywebpush backend; Python 3.12+; PostgreSQL 17 (Docker Compose); separate API, market-data worker, and frontend services; Alembic migrations; health/live and health/ready.
+- Data/features: instrument catalogue and OHLCV candle storage with timezone-aware quality validation, duplicate/missing checks, session classification, and `UNDERLYING_PROXY` classification; Twelve Data/Business Quant adapters with pagination/error handling and cumulative-volume conversion; paced backfill/intraday refresh and daily refreshes; indicator suite; momentum/trend/reversal evaluators; completed-bar-only scanner and 40-stock US screener with candidate persistence/deduplication and charts; PWA/Web Push with VAPID, bearer-token management, notification history, and iPhone Home Screen setup; historical replay/outcome persistence with signal-close entry, stop-first same-bar handling, and win-rate/R/profit-factor/max-drawdown summaries; multi-stock chronological in-sample/out-of-sample validation with per-symbol coverage, minimum-history checks, background runs, snapshots, and SHA-256 fingerprints; bounded rolling-window validation with 50-bar context, 2–4 windows, frozen settings, regime proxies, and explicit insufficient-history results.
+- Verification: 62 backend tests passed locally with the repo's default SQLite setup. Project status records frontend lint/build passing; not re-run locally (`npm ci` hit a network/EPERM error). No dedicated test CI workflow; latest GitHub runs are Dependency Graph only.
+- Remaining: position sizing; additional provider history/quota expansion and a backfill plan; a validated Trading 212 CFD quote source and execution-eligibility checks if the private-use scope changes. Keep private; no public link or private network details.
+- Do not publish: credentials, private hostnames/network details, balances/account details, sensitive trading information, or any implication of automated execution/CFD execution.
 
 ## Project 5 — Local AI Environment
 
